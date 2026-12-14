@@ -1,5 +1,5 @@
 # Presentazione
 
-Inserire qui la presentazione finale richiesta per l'esame con il nome `The_Sound_of_Data.pptx`.
+Presentazione realizzata da Alessandro Lucchesi e Manuele stufano
 
-La presentazione dovrà includere: dataset e domande di ricerca, collegamento dell'algoritmo alla teoria del corso, preprocessing, risultati e interpretazione, limiti, fonti e uso critico dell'AI generativa.
+Presentazione in 2 versioni PDF e Power point
