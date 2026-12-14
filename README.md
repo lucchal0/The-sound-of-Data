@@ -2,7 +2,7 @@
 
 ## Author
 - Alessandro Lucchesi matricola: 61679A
-- Manuele stufano matricola: 51688A
+- Manuele Stufano matricola: 51688A
 
 ## Obiettivo
 
