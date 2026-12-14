@@ -1,6 +1,8 @@
 # The Sound of Data
 
-Progetto per l’esame di **Principi e modelli della percezione**.
+## Author
+- lessandro Lucchesi matricola: 61679A
+- Manuele stufano matricola: 51688A
 
 ## Obiettivo
 
