@@ -1,7 +1,7 @@
 # The Sound of Data
 
 ## Author
-- lessandro Lucchesi matricola: 61679A
+- Alessandro Lucchesi matricola: 61679A
 - Manuele stufano matricola: 51688A
 
 ## Obiettivo
