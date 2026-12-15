@@ -54,7 +54,8 @@ Il dataset viene scaricato dal notebook da Kaggle; non è incluso nel repository
 
 ## Notebook
 
-[Aprilo in Google Colab](https://colab.research.google.com/drive/1UIBYzDmLtHwEHjKpNptIHOul7MxNuXfc).
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1UIBYzDmLtHwEHjKpNptIHOul7MxNuXfc).
+
 
 ## Limiti
 
