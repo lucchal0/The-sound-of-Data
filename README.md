@@ -1,36 +1,36 @@
 # The Sound of Data
 
-## Author
-- Alessandro Lucchesi matricola: 61679A
-- Manuele Stufano matricola: 51688A
+## Authors
+- Alessandro Lucchesi — Student ID: 61679A
+- Manuele Stufano — Student ID: 51688A
 
-## Obiettivo
+## Objective
 
-Il progetto analizza come i brani musicali possano essere raggruppati sulla base delle loro caratteristiche audio.
+This project analyzes how music tracks can be grouped based on their audio features.
 
-La domanda di ricerca è:
+The research question is:
 
-> **È possibile individuare gruppi di brani musicalmente simili usando le caratteristiche audio, senza fornire in anticipo il genere musicale?**
+> **Is it possible to identify groups of musically similar tracks using audio features, without providing the music genre in advance?**
 
-Per rispondere, analizziamo le caratteristiche audio dei brani, raggruppiamo i generi in famiglie sulla base dei loro profili e applichiamo K-Means ai singoli brani. Confrontiamo poi i cluster ottenuti con le etichette originali presenti nel dataset.
+To answer this question, we analyze the audio features of individual tracks, group genres into families based on their profiles, and apply K-Means to individual tracks. We then compare the resulting clusters with the original labels available in the dataset.
 
-L’analisi misura le somiglianze nello spazio delle feature selezionate. Non misura direttamente i giudizi degli ascoltatori e non permette, da sola, di trarre conclusioni sui processi cognitivi o percettivi umani.
+The analysis measures similarities within the selected feature space. It does not directly measure listeners' judgments and, on its own, does not allow conclusions to be drawn about human cognitive or perceptual processes.
 
 ## Dataset
 
-Abbiamo utilizzato lo [Spotify Tracks Dataset disponibile su Kaggle](https://www.kaggle.com/datasets/saichaitanyareddyai/spotify-tracks-dataset-audio-features). Il notebook scarica il dataset con `kagglehub` e carica il file `spotify-tracks-dataset-detailed.csv`.
+We used the [Spotify Tracks Dataset available on Kaggle](https://www.kaggle.com/datasets/saichaitanyareddyai/spotify-tracks-dataset-audio-features). The notebook downloads the dataset using `kagglehub` and loads the `spotify-tracks-dataset-detailed.csv` file.
 
-Dopo la rimozione dei duplicati esatti, il dataset analizzato comprende 113.550 righe, 89.741 brani distinti e 114 generi. Alcuni brani sono associati a più generi.
+After removing exact duplicates, the analyzed dataset contains 113,550 rows, 89,741 distinct tracks, and 114 genres. Some tracks are associated with multiple genres.
 
-## Risultati in breve
+## Key Results
 
-Per il clustering dei generi abbiamo usato profili audio mediani e clustering gerarchico. Abbiamo scelto K=10 per esplorare una suddivisione dettagliata, pur rilevando che la silhouette e l’indice Davies-Bouldin favoriscono K=3.
+For genre clustering, we used median audio profiles and hierarchical clustering. We selected K=10 to explore a more detailed grouping, although both the silhouette score and the Davies-Bouldin index favor K=3.
 
-Per il clustering dei singoli brani abbiamo usato nove caratteristiche audio standardizzate. K=7 è stato scelto per l’interpretazione esplorativa; K=2 ottiene la silhouette più alta tra i valori analizzati (0,2628 contro 0,1947 per K=7). Questo suggerisce che i cluster non sono nettamente separati.
+For individual track clustering, we used nine standardized audio features. K=7 was selected for exploratory interpretation; K=2 achieved the highest silhouette score among the tested values (0.2628 compared to 0.1947 for K=7). This suggests that the clusters are not clearly separated.
 
-Sui brani associati a un solo genere, K=7 ottiene AMI 0,1865, rispetto a 0,0824 per K=2. Il confronto con le etichette originali mostra affinità parziali, non una corrispondenza completa tra cluster e generi.
+For tracks associated with a single genre, K=7 achieved an AMI of 0.1865, compared to 0.0824 for K=2. The comparison with the original labels reveals partial similarities, rather than a complete correspondence between clusters and genres.
 
-## Struttura del repository
+## Repository Structure
 
 ```text
 .
@@ -45,20 +45,19 @@ Sui brani associati a un solo genere, K=7 ottiene AMI 0,1865, rispetto a 0,0824 
     └── README.md
 ```
 
-- `The_Sound_of_Data_notebook.ipynb`: notebook con preparazione dei dati, analisi esplorativa, clustering e interpretazione dei risultati.
-- `data/README.md`: documentazione dettagliata del dataset e delle analisi.
-- `figures/grafici/`: cartella destinata ai grafici esportati dal notebook.
-- `presentation/`: cartella destinata alla presentazione finale.
+- `The_Sound_of_Data_notebook.ipynb`: notebook containing data preparation, exploratory analysis, clustering, and interpretation of the results.
+- `data/README.md`: detailed documentation of the dataset and analyses.
+- `figures/grafici/`: directory intended for charts exported from the notebook.
+- `presentation/`: directory intended for the final presentation.
 
-Il dataset viene scaricato dal notebook da Kaggle; non è incluso nel repository.
+The dataset is downloaded from Kaggle directly by the notebook and is not included in the repository.
 
 ## Notebook
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1UIBYzDmLtHwEHjKpNptIHOul7MxNuXfc).
 
+## Limitations
 
-## Limiti
+The results depend on the nine selected audio features, the standardization process, and the choice of the number of clusters. K-Means uses Euclidean distances, and the silhouette scores indicate limited separation, particularly for K=7.
 
-I risultati dipendono dalle nove feature audio selezionate, dalla standardizzazione e dalla scelta del numero di cluster. K-Means utilizza distanze euclidee e i punteggi silhouette indicano una separazione limitata, soprattutto per K=7.
-
-Le etichette di genere possono essere multiple; per questo alcune percentuali descrivono associazioni brano-genere, non brani esclusivi per categoria. Le prime due componenti PCA spiegano il 47,99% della varianza e mostrano solo una proiezione dei dati. Il dataset non contiene valutazioni dirette di somiglianza fornite da ascoltatori.
+Genre labels can be multiple; therefore, some percentages describe track-genre associations rather than tracks belonging exclusively to a single category. The first two PCA components explain 47.99% of the variance and provide only a projection of the data. The dataset does not contain direct similarity ratings provided by listeners.
